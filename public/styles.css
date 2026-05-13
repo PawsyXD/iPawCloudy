@@ -1,0 +1,106 @@
+:root {
+  color-scheme: dark;
+  --bg: #070a16;
+  --panel: rgba(17, 23, 45, 0.8);
+  --text: #e6ebff;
+  --muted: #a8b0d6;
+  --primary: #42e9f5;
+  --accent: #8b5cf6;
+  --success: #2dd4bf;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top right, #151e43 0%, var(--bg) 45%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(66, 233, 245, 0.25), transparent 30%),
+              radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.22), transparent 35%);
+  pointer-events: none;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 0.4rem 0; }
+.hero h1 span { color: var(--primary); }
+.subtitle { color: var(--muted); max-width: 68ch; }
+.badge {
+  display: inline-block;
+  background: rgba(66, 233, 245, 0.15);
+  border: 1px solid rgba(66, 233, 245, 0.35);
+  color: var(--primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.card {
+  margin-top: 1.4rem;
+  padding: 1.2rem;
+  background: var(--panel);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+input, select, textarea {
+  border: 1px solid #2f3860;
+  background: #0f1530;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.75rem;
+  font: inherit;
+}
+
+textarea { margin-top: 0.7rem; width: 100%; }
+
+button {
+  margin-top: 1rem;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.9rem;
+  font: inherit;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: #05070f;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.7; cursor: not-allowed; }
+#status { min-height: 1.3rem; font-weight: 600; }
+.notice { color: var(--muted); font-size: 0.9rem; }
+.hidden { display: none; }
+
+@media (max-width: 740px) {
+  .grid { grid-template-columns: 1fr; }
+}
