@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPawCloudy | Servidores gratis de Minecraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <main class="container">
+    <section class="hero">
+      <p class="badge">Minecraft Hosting por Solicitud</p>
+      <h1>Crea tu solicitud en <span>iPawCloudy</span></h1>
+      <p class="subtitle">
+        Solicita tu servidor gratuito en pocos pasos. Nuestro administrador revisará tus datos y creará el servidor manualmente.
+      </p>
+    </section>
+
+    <section class="card">
+      <form id="serverForm">
+        <div class="grid">
+          <label>Nombre del usuario
+            <input type="text" name="userName" required />
+          </label>
+
+          <label>Correo electrónico del usuario
+            <input type="email" name="userEmail" required />
+          </label>
+
+          <label>Nombre del servidor
+            <input type="text" name="serverName" required />
+          </label>
+
+          <label>Versión de Minecraft
+            <select name="minecraftEdition" required>
+              <option value="">Selecciona una opción</option>
+              <option>Java</option>
+              <option>Bedrock</option>
+            </select>
+          </label>
+
+          <label>Versión específica del juego
+            <input type="text" name="gameVersion" placeholder="Ej: 1.20.6" required />
+          </label>
+
+          <label>Tipo de servidor
+            <select name="serverType" required>
+              <option value="">Selecciona una opción</option>
+              <option>Vanilla</option>
+              <option>Spigot</option>
+              <option>Paper</option>
+              <option>Forge</option>
+              <option>Fabric</option>
+              <option>Purpur</option>
+              <option>Otro</option>
+            </select>
+          </label>
+
+          <label>¿Usará mods o plugins?
+            <select name="modsPluginsUse" id="modsPluginsUse" required>
+              <option value="">Selecciona una opción</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </label>
+
+          <label id="modsPluginsDetailWrap">¿Cuáles mods/plugins?
+            <input type="text" name="modsPluginsDetail" placeholder="Ej: EssentialsX, WorldEdit" />
+          </label>
+
+          <label>Número aproximado de jugadores
+            <input type="number" name="approxPlayers" min="1" max="500" required />
+          </label>
+        </div>
+
+        <label>Comentarios adicionales
+          <textarea name="additionalComments" rows="4" placeholder="Opcional"></textarea>
+        </label>
+
+        <button type="submit" id="submitBtn">Create My Server</button>
+        <p id="status"></p>
+        <p class="notice">Este botón <strong>no crea el servidor automáticamente</strong>; solo envía tu solicitud al administrador para creación manual.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
